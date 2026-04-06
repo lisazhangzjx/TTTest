@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daddy and Mummy, Actually I Don't Mean It Like That</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F9F6F0;--bg2:#F0EBE1;--bg3:#E8E0D0;
+  --dark:#1A1410;--mid:#4A3F30;--muted:#8A7A65;
+  --amber:#C47B1A;--amber-bg:#FFF3DC;
+  --teal:#1A7A6A;--teal-bg:#DCF5F0;
+  --blue:#1A4A8A;--blue-bg:#DCE8FF;
+  --line:rgba(26,20,16,0.12)
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--dark);font-family:'Space Grotesk',sans-serif;font-weight:400;overflow-x:hidden}
+
+.hero{min-height:100vh;padding:5rem 5rem 4rem;display:grid;grid-template-rows:1fr auto;border-bottom:1px solid var(--line)}
+.hero-tag{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--amber);margin-bottom:2rem;opacity:0;animation:up .7s ease forwards .2s}
+.hero h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.5rem,7vw,6.5rem);line-height:1.0;letter-spacing:-0.02em;margin-bottom:1rem;opacity:0;animation:up .7s ease forwards .4s;max-width:900px}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero-sub{font-family:'Fraunces',serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-bottom:3rem;opacity:0;animation:up .7s ease forwards .6s}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap;opacity:0;animation:up .7s ease forwards .8s}
+.stat .s-label{font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.stat .s-value{font-size:1.1rem;font-weight:700}
+.hero-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid var(--line);opacity:0;animation:up .7s ease forwards 1s}
+.hero-bottom-l{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:1px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:pulse 2s ease infinite;display:inline-block}
+.scroll-hint{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+
+.section{padding:6rem 5rem;border-bottom:1px solid var(--line)}
+.section.alt{background:var(--bg2)}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--amber);margin-bottom:1rem;display:block}
+.section h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(1.8rem,4vw,3.5rem);line-height:1.05;margin-bottom:1.5rem}
+
+/* VIDEO */
+.video-container{background:var(--bg3);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.video-embed{aspect-ratio:16/9;position:relative}
+.video-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.video-placeholder-bar{padding:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.tiktok-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:var(--dark);color:#fff;font-weight:700;font-size:13px;border-radius:6px;text-decoration:none;letter-spacing:.5px;transition:background .2s}
+.tiktok-btn:hover{background:#333}
+.tiktok-btn svg{width:18px;height:18px;fill:#fff}
+.video-note{font-size:12px;color:var(--muted)}
+.video-caption{margin-top:1.5rem;font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;color:var(--muted);text-align:center}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start}
+.big{font-family:'Fraunces',serif;font-size:clamp(1.4rem,3vw,2rem);line-height:1.3;margin-bottom:2rem}
+.big em{font-style:italic;color:var(--amber)}
+.story-right p{font-size:15px;line-height:1.9;color:var(--mid);margin-bottom:1.25rem}
+.message-card{margin-top:2rem;padding:1.5rem 1.75rem;background:var(--amber-bg);border-left:4px solid var(--amber);border-radius:0 6px 6px 0}
+.mc-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:10px;display:block}
+.message-card p{font-size:14px;line-height:1.75;color:var(--mid);margin:0}
+
+/* PIPELINE */
+.flow-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;margin:2.5rem 0}
+.fnode{display:flex;flex-direction:column;align-items:center;gap:8px;padding:.9rem;min-width:90px}
+.fnode:hover .fcircle{transform:translateY(-4px);background:var(--amber);color:#fff;border-color:var(--amber)}
+.fcircle{width:52px;height:52px;border:2px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;background:var(--bg);transition:all .25s}
+.fname{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid);text-align:center}
+.ftool{font-size:10px;color:var(--muted);text-align:center}
+.farrow{color:var(--line);font-size:1.3rem;padding-bottom:24px;flex-shrink:0}
+.parallel-note{text-align:center;margin:0 0 2.5rem}
+.parallel-note span{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);background:var(--teal-bg);padding:7px 18px;border-radius:30px}
+
+/* INLINE SCREENSHOT — beside text */
+.side-by-side{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin:2.5rem 0}
+.side-by-side.reverse{direction:rtl}
+.side-by-side.reverse>*{direction:ltr}
+.ss-img-wrap{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg3)}
+.ss-img-wrap img{width:100%;display:block}
+.ss-img-caption{padding:.75rem 1rem;background:var(--bg2);border-top:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:500}
+.ss-text h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.3rem;margin-bottom:.75rem}
+.ss-text p{font-size:13px;line-height:1.75;color:var(--mid);margin-bottom:.75rem}
+.ss-text p:last-child{margin-bottom:0}
+
+/* SCREENSHOT GRID */
+.ss-3grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.ss-2grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.ss-item{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ss-item img{width:100%;display:block;background:var(--bg3)}
+.ss-item-label{padding:.7rem 1rem;background:var(--bg2);border-top:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:500}
+
+/* AGENTS */
+.agents-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem}
+.acard{padding:1.5rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);transition:border-color .25s,box-shadow .25s}
+.acard:hover{border-color:var(--amber);box-shadow:0 4px 20px rgba(196,123,26,.1)}
+.acard-num{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:8px;display:block}
+.acard h3{font-size:14px;font-weight:700;margin-bottom:4px}
+.acard-tool{font-size:11px;color:var(--muted);margin-bottom:10px}
+.acard p{font-size:12.5px;line-height:1.7;color:var(--mid)}
+.pbadge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);background:var(--teal-bg);padding:2px 7px;border-radius:3px;margin-bottom:8px}
+
+.api-note{margin-top:2.5rem;padding:1.5rem 1.75rem;background:var(--blue-bg);border-left:4px solid var(--blue);border-radius:0 6px 6px 0}
+.api-note .an-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px;display:block}
+.api-note p{font-size:13px;line-height:1.75;color:var(--mid);margin:0}
+
+/* PROMPTS */
+.prompt-card{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:1.5rem}
+.pcard-head{display:flex;justify-content:space-between;align-items:center;padding:.85rem 1.5rem;background:var(--bg2);border-bottom:1px solid var(--line)}
+.pscene{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber)}
+.pmodel{font-size:11px;color:var(--muted)}
+.pcard-body{padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.player-name{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:7px;display:block}
+.player-text{font-family:'Courier New',monospace;font-size:12px;color:var(--mid);line-height:1.65;background:var(--bg3);padding:10px 13px;border-radius:4px}
+
+/* STACK */
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:2rem}
+.sitem{background:var(--bg);padding:1.1rem 1.4rem;transition:background .2s}
+.sitem:hover{background:var(--amber-bg)}
+.sitem-role{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.sitem-name{font-size:13px;font-weight:700}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem}
+.fitem{padding:1.5rem;border:1px solid var(--line);border-radius:8px;transition:all .25s}
+.fitem:hover{border-color:var(--amber);background:var(--amber-bg)}
+.ficon{font-size:1.4rem;margin-bottom:.85rem;display:block}
+.fitem h3{font-size:14px;font-weight:700;margin-bottom:.5rem}
+.fitem p{font-size:13px;line-height:1.7;color:var(--mid)}
+
+footer{padding:4rem 5rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;border-top:1px solid var(--line)}
+.ftitle{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;margin-bottom:.4rem}
+footer p{font-size:12px;color:var(--muted);line-height:1.8}
+.fright{text-align:right;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:1px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+
+.ss-img-wrap img{cursor:zoom-in;transition:opacity .2s}
+.ss-img-wrap img:hover{opacity:.85}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;padding:2rem}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:4px}
+.lightbox-close{position:fixed;top:1.5rem;right:1.5rem;color:#fff;font-size:2.5rem;cursor:pointer;background:none;border:none;opacity:.8}
+.lightbox-close:hover{opacity:1}
+.lightbox-caption{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:12px;text-align:center;max-width:600px}
+.skills-card{margin-top:2.5rem;padding:1.75rem;background:var(--teal-bg);border:1px solid rgba(26,122,106,.2);border-radius:8px}
+.skills-title{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:1rem;display:block}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.skill-item{padding:1rem 1.25rem;background:#fff;border:1px solid rgba(26,122,106,.15);border-radius:6px}
+.skill-item h4{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:.4rem}
+.skill-item p{font-size:12.5px;line-height:1.65;color:var(--mid)}
+
+@media(max-width:768px){
+  .hero,.section{padding:4rem 1.5rem}
+  .about-grid,.side-by-side,.agents-grid,.feat-grid,.ss-3grid,.ss-2grid{grid-template-columns:1fr}
+  .side-by-side.reverse{direction:ltr}
+  .stack-grid{grid-template-columns:1fr 1fr}
+  .pcard-body{grid-template-columns:1fr}
+  .farrow{display:none}
+  footer{padding:3rem 1.5rem;flex-direction:column}
+  .fright{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-tag">AI Short Drama · by Jinxuan Zhang</div>
+    <h1>Daddy and Mummy,<br><em>Actually I Don't Mean It Like That</em></h1>
+    <p class="hero-sub">A documentary. Subject: everything.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="s-label">Duration</span><span class="s-value">3:38 min</span></div>
+      <div class="stat"><span class="s-label">Resolution</span><span class="s-value">720p</span></div>
+      <div class="stat"><span class="s-label">AI Agents</span><span class="s-value">5</span></div>
+      <div class="stat"><span class="s-label">Models</span><span class="s-value">6</span></div>
+      <div class="stat"><span class="s-label">Scenes</span><span class="s-value">9 + Opening</span></div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-bottom-l">BytePlus AI Agent Intern Test · April 2026</div>
+    <div class="scroll-hint"><div class="dot"></div><span>Scroll</span></div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="section reveal">
+  <span class="eyebrow">The Film</span>
+  <h2>Watch the Drama</h2>
+
+  <div class="video-container">
+    <div class="video-embed"><iframe src="https://www.youtube.com/embed/ZK4woeTmTOY?rel=0" allowfullscreen></iframe></div>
+
+    <!-- TikTok link bar — always visible -->
+    <div class="video-placeholder-bar">
+      <div>
+        <p style="font-size:14px;font-weight:500;margin-bottom:4px">Watch on TikTok</p>
+        <p class="video-note">Full 3:38 short drama · Opens in new tab</p>
+      </div>
+      <a class="tiktok-btn" href="https://vm.tiktok.com/ZNRX47jw3/" target="_blank">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.84 4.84 0 01-1.01-.07z"/></svg>
+        Watch on TikTok →
+      </a>
+    </div>
+  </div>
+
+  <p class="video-caption">"I'm Tommy. I came to this earth because my daddy and mummy love each other. Obviously."</p>
+</section>
+
+<!-- ABOUT -->
+<section class="section alt">
+  <div class="about-grid">
+    <div class="about-left reveal">
+      <span class="eyebrow">The Story</span>
+      <div class="big">One day.<br>Seen correctly<br><em>for once.</em></div>
+      <div class="message-card">
+        <span class="mc-label">Central Message</span>
+        <p>The most meaningful things in life aren't found — they're noticed. And sometimes it takes seeing through a baby's eyes to remember how to look.</p>
+      </div>
+    </div>
+    <div class="story-right reveal">
+      <p>This AI short drama is produced through a multi-agent pipeline to realise a complete creative workflow — from script to screen. The narrative is presented entirely from the first-person perspective of Tommy, an 18-month-old experiencing his first full day of life.</p>
+      <p>At this developmental stage, infants possess an inherently limited perceptual and cognitive framework: their visual field sits close to ground level, their spatial awareness is still forming, and every encountered object registers as something entirely novel and disproportionately large. Everything is encountered for the first time. Everything is interesting. Nothing is ordinary.</p>
+      <p>The film also draws attention to the often-overlooked emotional landscape of early parenthood. Young parents navigating their first child face a fundamental asymmetry: the child is experiencing the world for the first time, and so are the parents — as parents. Both parties are learning simultaneously, without a shared language to bridge the gap.</p>
+      <p>This communicative gap sits at the heart of the film. Tommy, still unable to articulate his intentions through words, relies entirely on gesture, expression, and instinct. His parents respond with well-meaning but frequently mistaken interpretations. The resulting misunderstandings produce both the film's comedy and its quiet tenderness — a portrait of love operating across an unbridgeable gap, and somehow working anyway.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="section">
+  <span class="eyebrow">The System</span>
+  <h2>Multi-Agent Production Pipeline</h2>
+  <p style="font-size:14px;color:var(--muted);max-width:650px;line-height:1.8">Five AI agents collaborated to produce this film from a single creative brief. The Image Direction and Voice agents run simultaneously — parallel execution demonstrating genuine multi-agent orchestration.</p>
+
+  <div class="flow-row reveal">
+    <div class="fnode"><div class="fcircle">✦</div><div class="fname">Orchestrator</div><div class="ftool">Coze</div></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fcircle">✎</div><div class="fname">Script</div><div class="ftool">Claude</div></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fcircle">⊡</div><div class="fname">Image</div><div class="ftool">Nano Banana Pro</div></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fcircle">▷</div><div class="fname">Video</div><div class="ftool">Veo 3.1</div></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fcircle">♪</div><div class="fname">Audio</div><div class="ftool">ElevenLabs + Suno</div></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fcircle">✂</div><div class="fname">Assembly</div><div class="ftool">CapCut</div></div>
+  </div>
+
+  <div class="parallel-note reveal"><span>Image Agent + Voice Agent run simultaneously — parallel execution</span></div>
+
+  <!-- WORKFLOW SCREENSHOT beside agent description -->
+  <div class="side-by-side reveal">
+    <div class="ss-text">
+      <h3>Live workflow — Coze canvas</h3>
+      <p>The Coze workflow shows three LLM nodes connected in parallel. Start node receives the scene description, passes it to the main Image Direction agent (LLM), which then fans out to the Voice agent (LLM_1) and Music agent (LLM_2) simultaneously. All three show green Succeed status after a single run.</p>
+      <p>This parallel fan-out is the core multi-agent architecture — one input triggering three specialist agents at the same time, each producing a structured, paste-ready output for a different production tool.</p>
+    </div>
+    <div>
+      <div class="ss-img-wrap">
+        <img src="workflow.png" alt="Coze multi-agent workflow diagram">
+        <div class="ss-img-caption">Coze canvas — Start → LLM → LLM_1 + LLM_2 parallel → End. All nodes: green Succeed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="agents-grid">
+    <div class="acard reveal"><span class="acard-num">Agent 01</span><h3>Script Agent</h3><div class="acard-tool">Claude (Anthropic)</div><p>Receives the creative brief and outputs a complete scene-by-scene script with camera directions, V.O. lines, dialogue, timestamps, and emotional tone per scene.</p></div>
+    <div class="acard reveal"><span class="pbadge">Parallel</span><span class="acard-num">Agent 02</span><h3>Image Direction Agent</h3><div class="acard-tool">Claude → Google Flow (Nano Banana Pro)</div><p>Converts each scene description into a four-layer structured prompt. Outputs hero frames for every scene with locked character consistency via ingredient anchoring.</p></div>
+    <div class="acard reveal"><span class="pbadge">Parallel</span><span class="acard-num">Agent 03</span><h3>Voice Agent</h3><div class="acard-tool">ElevenLabs</div><p>Runs simultaneously with Agent 02. Extracts all dialogue and V.O. lines with character-specific voice profiles for Tommy, Mum, and Dad.</p></div>
+    <div class="acard reveal"><span class="acard-num">Agent 04</span><h3>Video Agent</h3><div class="acard-tool">Google Flow (Veo 3.1 Fast + Quality)</div><p>Receives approved hero frames and animates them using start frame locking for character consistency across 20+ clip generations.</p></div>
+    <div class="acard reveal"><span class="acard-num">Agent 05</span><h3>Music Agent</h3><div class="acard-tool">Suno AI</div><p>Generates three original instrumental tracks — morning curiosity, midday comedy, evening tenderness. Layered at 15–20% volume beneath dialogue.</p></div>
+    <div class="acard reveal"><span class="acard-num">Assembly</span><h3>Final Edit</h3><div class="acard-tool">CapCut</div><p>All clips, voice lines, sound effects and music assembled. Colour graded warm and unified. Tommy's inner monologue as subtitles. Exported 720p MP4.</p></div>
+  </div>
+
+  <!-- TEST RUN beside API note -->
+  <div class="side-by-side reverse reveal" style="margin-top:3rem">
+    <div class="ss-text">
+      <h3>Test run — three simultaneous outputs</h3>
+      <p>A single scene description input triggers all three agents. Output1 contains the four-layer Google Flow image prompt. Output2 contains ElevenLabs voice directions for Tommy, Mum, and Dad. Output3 contains the Suno music brief.</p>
+      <p>All three generate in parallel — the workflow completed in 4 seconds total for 671 tokens across three LLM calls.</p>
+    </div>
+    <div>
+      <div class="ss-img-wrap">
+        <img src="testrun_output.png" alt="Three parallel agent outputs">
+        <div class="ss-img-caption">Test run output — output1 (image), output2 (voice), output3 (music) generated simultaneously.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-card reveal">
+    <span class="skills-title">Agent Skills</span>
+    <div class="skills-grid">
+      <div class="skill-item"><h4>Knowledge Base (RAG)</h4><p>The full production script is embedded as the agent knowledge base. Agents retrieve scene-specific context — character names, dialogue, V.O. lines, camera directions — before generating structured outputs. This is Retrieval Augmented Generation applied to creative production.</p></div>
+      <div class="skill-item"><h4>Structured Output Template</h4><p>Four-layer prompt architecture enforced via system prompt across all agents. Every generation follows the same camera → subject → character ingredients → style anchor structure, making outputs consistently paste-ready for each production tool.</p></div>
+    </div>
+  </div>
+
+  <div class="api-note reveal">
+    <span class="an-label">A note on pipeline automation</span>
+    <p>The Coze orchestrator generates structured production prompts rather than directly triggering each creative tool. Google Flow currently has no public API, and Suno has no official API — making full end-to-end automation technically impossible with these tools at this stage. The system therefore operates as a human-in-the-loop pipeline: agents generate precise, structured directions which are executed by the creative director at each production stage. This reflects the honest current state of AI creative tooling in 2026.</p>
+  </div>
+</section>
+
+<!-- PROMPT STRUCTURE -->
+<section class="section alt">
+  <span class="eyebrow">Prompt Architecture</span>
+  <h2>Four-Layer Prompt Structure</h2>
+  <p style="font-size:14px;color:var(--muted);max-width:600px;line-height:1.8;margin-bottom:2.5rem">Every image and video prompt uses the same four-layer architecture — ensuring visual coherence across 20+ individually generated clips.</p>
+
+  <!-- Node configs beside prompt examples -->
+  <div class="side-by-side reveal">
+    <div>
+      <div class="ss-img-wrap">
+        <img src="llm_settings.png" alt="LLM Node 1 configuration">
+        <div class="ss-img-caption">Node 1 — Image Direction Agent. System prompt instructs four-layer output structure.</div>
+      </div>
+    </div>
+    <div class="ss-text">
+      <h3>Node 1 — Image Direction Agent</h3>
+      <p>The Image Direction agent receives the scene description and outputs a structured Google Flow prompt. Its system prompt enforces the four-layer format — camera, subject, character ingredients, and global style anchor — ensuring every image generation is production-ready.</p>
+      <div class="prompt-card" style="margin-top:1rem">
+        <div class="pcard-head"><span class="pscene">Scene 3 — The Wall Face</span><span class="pmodel">Nano Banana Pro</span></div>
+        <div class="pcard-body">
+          <div><span class="player-name">Layer 1 — Camera</span><div class="player-text">First-person baby POV at 25cm height crawling along skirting board.</div></div>
+          <div><span class="player-name">Layer 2 — Subject</span><div class="player-text">White electrical socket centred at eye level. Cream skirting board. Soft beige carpet bottom third.</div></div>
+          <div><span class="player-name">Layer 3 — Consistency</span><div class="player-text">[HOME INGREDIENT] [MUM_FRONT] — locked reference images attached.</div></div>
+          <div><span class="player-name">Layer 4 — Style Anchor</span><div class="player-text">Soft painterly Pixar Soul aesthetic. Muted low-saturation — dusty cream, warm grey, faded amber. Dreamlike but grounded. 720p.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="side-by-side reverse reveal" style="margin-top:2rem">
+    <div class="ss-text">
+      <h3>Node 2 — Voice Direction Agent</h3>
+      <p>The Voice agent receives the same scene description and outputs ElevenLabs-formatted voice directions for every speaker. Character-specific stability, similarity, and style parameters are locked per character — Tommy's earnest documentary tone, Mum's warm British energy, Dad's cheerful goofy delivery.</p>
+    </div>
+    <div>
+      <div class="ss-img-wrap">
+        <img src="llm1_settings.png" alt="LLM_1 Voice Agent configuration">
+        <div class="ss-img-caption">Node 2 — Voice Direction Agent. Outputs ElevenLabs settings per speaker.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="side-by-side reveal" style="margin-top:2rem">
+    <div>
+      <div class="ss-img-wrap">
+        <img src="llm2_settings.png" alt="LLM_2 Music Agent configuration">
+        <div class="ss-img-caption">Node 3 — Music Direction Agent. Outputs Suno prompt — instrumental only, 2-3 min.</div>
+      </div>
+    </div>
+    <div class="ss-text">
+      <h3>Node 3 — Music Direction Agent</h3>
+      <p>The Music agent generates a Suno prompt based on the scene's emotional register. Three tracks were generated for the film — one per act. Each prompt specifies instrumentation, mood, tempo, and always enforces: no lyrics, no vocals, instrumental only, 2-3 minutes duration.</p>
+    </div>
+  </div>
+
+  <!-- End node -->
+  <div class="side-by-side reverse reveal" style="margin-top:2rem">
+    <div class="ss-text">
+      <h3>End Node — collecting all outputs</h3>
+      <p>The End node collects output1, output2, and output3 from all three parallel agents. The Response field concatenates all three into a single structured return — giving the creative director all production directions for a scene in one workflow run.</p>
+    </div>
+    <div>
+      <div class="ss-img-wrap">
+        <img src="endnode_settings.png" alt="End node configuration">
+        <div class="ss-img-caption">End node — output1 (LLM), output2 (LLM_1), output3 (LLM_2) returned together.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video motion prompt example -->
+  <div style="margin-top:2rem">
+    <div class="prompt-card reveal">
+      <div class="pcard-head"><span class="pscene">Scene 3 — The Wall Face</span><span class="pmodel">Veo 3.1 Fast · Video Motion</span></div>
+      <div class="pcard-body">
+        <div><span class="player-name">Start Frame</span><div class="player-text">Approved hero image locked as reference anchor for character and environment consistency.</div></div>
+        <div><span class="player-name">Motion Direction</span><div class="player-text">Camera crawls slowly forward toward socket over 6 seconds. Baby finger enters frame reaching toward socket. Camera lurches upward rapidly as baby is scooped. Duration 8 seconds.</div></div>
+      </div>
+    </div>
+    <div class="prompt-card reveal">
+      <div class="pcard-head"><span class="pscene">Scene 5 — The Internal Situation</span><span class="pmodel">Veo 3.1 Quality · Abstract Sequence</span></div>
+      <div class="pcard-body">
+        <div><span class="player-name">Concept</span><div class="player-text">Stream of consciousness — five abstract shots representing Tommy's internal physical experience. Fast cuts in silence. Veo 3.1 Quality for cinematic fidelity.</div></div>
+        <div><span class="player-name">Five Shots</span><div class="player-text">River rushing → washing machine drum → thundercloud building → waterfall → hurricane spiral. Each 2–3 seconds.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="section">
+  <span class="eyebrow">Tools</span>
+  <h2>The Full Stack</h2>
+  <p style="font-size:14px;color:var(--muted);max-width:600px;line-height:1.8">Six AI models across five agents. Each selected for a specific role in the production pipeline.</p>
+  <div class="stack-grid reveal">
+    <div class="sitem"><span class="sitem-role">Orchestration</span><div class="sitem-name">Coze</div></div>
+    <div class="sitem"><span class="sitem-role">Script + Direction</span><div class="sitem-name">Claude</div></div>
+    <div class="sitem"><span class="sitem-role">Image Generation</span><div class="sitem-name">Nano Banana Pro</div></div>
+    <div class="sitem"><span class="sitem-role">Video · Standard</span><div class="sitem-name">Veo 3.1 Fast</div></div>
+    <div class="sitem"><span class="sitem-role">Video · Cinematic</span><div class="sitem-name">Veo 3.1 Quality</div></div>
+    <div class="sitem"><span class="sitem-role">Voice + Sound FX</span><div class="sitem-name">ElevenLabs</div></div>
+    <div class="sitem"><span class="sitem-role">Music Generation</span><div class="sitem-name">Suno AI</div></div>
+    <div class="sitem"><span class="sitem-role">Assembly + Grade</span><div class="sitem-name">CapCut</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section alt">
+  <span class="eyebrow">Technical Highlights</span>
+  <h2>What This Demonstrates</h2>
+  <p style="font-size:14px;color:var(--muted);max-width:600px;line-height:1.8">Each technical decision maps to a real-world AI agent production challenge.</p>
+  <div class="feat-grid">
+    <div class="fitem reveal"><span class="ficon">⟳</span><h3>Parallel Agent Execution</h3><p>Image Direction and Voice agents fire simultaneously from the same input — genuine multi-agent orchestration cutting sequential production time.</p></div>
+    <div class="fitem reveal"><span class="ficon">◈</span><h3>Character Consistency System</h3><p>Three-angle ingredient portraits locked for both parent characters. Start frame anchoring applied across all 20+ video generations.</p></div>
+    <div class="fitem reveal"><span class="ficon">≋</span><h3>Four-Layer Prompt Architecture</h3><p>Every prompt: camera, subject, character ingredients, global style anchor. A replicable template for any narrative AI video project.</p></div>
+    <div class="fitem reveal"><span class="ficon">◐</span><h3>Model Selection Strategy</h3><p>Veo 3.1 Fast for 90% of clips. Veo 3.1 Quality reserved for the five abstract stream-of-consciousness shots requiring cinematic fidelity.</p></div>
+    <div class="fitem reveal"><span class="ficon">✦</span><h3>Aesthetic Direction</h3><p>Pixar Soul-inspired style applied globally via style anchor. CapCut colour grading unifies visual consistency across clips from multiple models.</p></div>
+    <div class="fitem reveal"><span class="ficon">◻</span><h3>Replicable Template</h3><p>The full pipeline — brief → script → storyboard → video → audio → assembly — documented as a replicable workflow for any short-form AI narrative production.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <p class="ftitle">Daddy and Mummy, Actually I Don't Mean It Like That</p>
+    <p>Written for Tommy. Aged 470 days.<br>And for everyone who forgot what everything looks like for the first time.</p>
+  </div>
+  <div class="fright"><p>Jinxuan Zhang<br>BytePlus AI Agent Intern Test<br>April 2026</p></div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*60);obs.unobserve(e.target)}
+  });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="">
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<script>
+function openLightbox(src,caption){
+  document.getElementById('lightbox-img').src=src;
+  document.getElementById('lightbox-caption').textContent=caption||'';
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox()});
+document.querySelectorAll('.ss-img-wrap img').forEach(function(img){
+  img.addEventListener('click',function(){
+    var cap=img.closest('.ss-img-wrap').querySelector('.ss-img-caption');
+    openLightbox(img.src,cap?cap.textContent:'');
+  });
+});
+</script>
+</body>
+</html>
